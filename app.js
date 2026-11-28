@@ -314,7 +314,7 @@ GPD ÷ lognormal = ${fn(a.rl.x / w.logn.rl, 1)}×</pre></li>`);
   // ---------- charts ----------
   const ns = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs, txt) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; };
-  const COL = { acc: '#6fd3a0', gold: '#f2c46d', blue: '#7fb2ff', logn: '#c9a3ff', red: '#f2818a', text: '#e6ebf2', grid: '#1c2638', axis: '#2a3850', faint: '#5b6678' };
+  const COL = { acc: '#0F1E33', gold: '#C27F00', blue: '#2F6DB5', logn: '#6B4FA8', red: '#B3261E', text: '#0F1E33', grid: '#ECE9E2', axis: '#BDB8AC', faint: '#626C7E' };
 
   const cw = svg => Math.max(330, Math.min(640, Math.round(svg.parentElement.clientWidth || 640)));
   function renderTail(){
@@ -366,19 +366,19 @@ GPD ÷ lognormal = ${fn(a.rl.x / w.logn.rl, 1)}×</pre></li>`);
     });
     // threshold
     G.appendChild(el('line', { x1: X(a.u), x2: X(a.u), y1: T, y2: H - B, stroke: COL.text, 'stroke-dasharray': '3 3', opacity: .45 }));
-    svg.appendChild(el('text', { x: X(a.u) + 5, y: H - B - 6, style: `fill:${COL.muted || '#8a96a8'}` }, `u = ${fm(a.u)}`));
+    svg.appendChild(el('text', { x: X(a.u) + 5, y: H - B - 6, style: `fill:${COL.muted || '#7A8496'}` }, `u = ${fm(a.u)}`));
     // whole-data fits
     if (showWhole){
       G.appendChild(el('path', { d: curve(w.logn.rate, xmin, xmax), fill: 'none', stroke: COL.logn, 'stroke-width': 1.8 }));
       G.appendChild(el('path', { d: curve(w.normal.rate, xmin, xmax), fill: 'none', stroke: COL.blue, 'stroke-width': 1.6, 'stroke-dasharray': '6 4' }));
     }
     // other thresholds
-    m.steps.forEach(s => { if (s.k !== a.k) G.appendChild(el('path', { d: curve(s.rate, s.u * 1.0001, xmax), fill: 'none', stroke: 'rgba(111,211,160,.22)', 'stroke-width': 1.1 })); });
+    m.steps.forEach(s => { if (s.k !== a.k) G.appendChild(el('path', { d: curve(s.rate, s.u * 1.0001, xmax), fill: 'none', stroke: 'rgba(15,30,51,.17)', 'stroke-width': 1.1 })); });
     // data points
     const xs = m.x;
     for (let i = 0; i < m.n; i++){
       const v = xs[i], r = (m.n - i) / m.Y, inTail = i >= m.n - a.k;
-      G.appendChild(el('circle', { cx: X(v), cy: Y(r), r: inTail ? 3 : 2.3, fill: inTail ? COL.text : 'rgba(230,235,242,.38)' }));
+      G.appendChild(el('circle', { cx: X(v), cy: Y(r), r: inTail ? 3 : 2.3, fill: inTail ? COL.text : 'rgba(15,30,51,.27)' }));
     }
     // current GPD
     G.appendChild(el('path', { d: curve(a.rate, a.u * 1.0001, xmax), fill: 'none', stroke: COL.acc, 'stroke-width': 2.8 }));
@@ -386,8 +386,8 @@ GPD ÷ lognormal = ${fn(a.rl.x / w.logn.rl, 1)}×</pre></li>`);
     const rT = 1 / m.T;
     if (a.rl.profile && rT >= YMIN){
       const x0 = X(Math.max(xmin, a.rl.lo)), x1 = X(Math.min(xmax * 2, a.rl.hi)), yy = Y(rT);
-      G.appendChild(el('rect', { x: x0, y: yy - 4, width: Math.max(2, x1 - x0), height: 8, rx: 3, fill: 'rgba(111,211,160,.22)' }));
-      G.appendChild(el('circle', { cx: X(a.rl.x), cy: yy, r: 5, fill: COL.acc, stroke: '#0a0e16', 'stroke-width': 2 }));
+      G.appendChild(el('rect', { x: x0, y: yy - 4, width: Math.max(2, x1 - x0), height: 8, rx: 3, fill: 'rgba(15,30,51,.17)' }));
+      G.appendChild(el('circle', { cx: X(a.rl.x), cy: yy, r: 5, fill: '#E39400', stroke: '#0F1E33', 'stroke-width': 2 }));
     }
     // worst loss
     const wv = xs[m.n - 1], wr = 1 / m.Y;
@@ -447,21 +447,21 @@ GPD ÷ lognormal = ${fn(a.rl.x / w.logn.rl, 1)}×</pre></li>`);
     else { const n = 5; for (let i = 0; i <= n; i++) yt.push(ymin + (ymax - ymin) * i / n); }
     yt.forEach(v => { svg.appendChild(el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: COL.grid })); svg.appendChild(el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(v))); });
     // x ticks at the step thresholds 50%, 25%, 10%, 5%
-    [0, 3, 7, 9].forEach((i, j) => { const s = m.steps[i]; if (!s || (W < 520 && j === 2)) return; const an = j === 0 ? 'start' : j === 3 ? 'end' : 'middle'; svg.appendChild(el('text', { x: X(s.u), y: H - 16, 'text-anchor': an }, fmAxis(Math.round(s.u / 1000) * 1000))); svg.appendChild(el('text', { x: X(s.u), y: H - 3, 'text-anchor': an, style: 'fill:#5b6678' }, 'top ' + fpct(STEP_P[i]))); });
+    [0, 3, 7, 9].forEach((i, j) => { const s = m.steps[i]; if (!s || (W < 520 && j === 2)) return; const an = j === 0 ? 'start' : j === 3 ? 'end' : 'middle'; svg.appendChild(el('text', { x: X(s.u), y: H - 16, 'text-anchor': an }, fmAxis(Math.round(s.u / 1000) * 1000))); svg.appendChild(el('text', { x: X(s.u), y: H - 3, 'text-anchor': an, style: 'fill:#626C7E' }, 'top ' + fpct(STEP_P[i]))); });
     svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: COL.axis }));
     ref.forEach(([v, t]) => { if (v < ymin || v > ymax) return; svg.appendChild(el('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: v === 1 && metric === 'xi' ? COL.red : COL.gold, 'stroke-dasharray': '5 4', opacity: .6 })); });
     const refLabels = () => ref.forEach(([v, t]) => {
       if (v < ymin || v > ymax) return;
       const c = v === 1 && metric === 'xi' ? COL.red : COL.gold, tw = t.length * 6.6 + 10, y = Y(v);
-      svg.appendChild(el('rect', { x: L + 4, y: y - 9, width: tw, height: 17, rx: 4, fill: '#0b111c', stroke: c, 'stroke-opacity': .45 }));
+      svg.appendChild(el('rect', { x: L + 4, y: y - 9, width: tw, height: 17, rx: 4, fill: '#FFFFFF', stroke: c, 'stroke-opacity': .45 }));
       svg.appendChild(el('text', { x: L + 9, y: y + 4, style: `fill:${c}` }, t));
     });
     // band
     if (metric === 'xi'){
       const up = G.map(s => `${X(s.u).toFixed(1)},${Y(s.xiHi).toFixed(1)}`), dn = G.map(s => `${X(s.u).toFixed(1)},${Y(s.xiLo).toFixed(1)}`).reverse();
-      svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.join('L')}Z`, fill: 'rgba(111,211,160,.14)' }));
+      svg.appendChild(el('path', { d: `M${up.join('L')}L${dn.join('L')}Z`, fill: 'rgba(15,30,51,.11)' }));
     } else if (lo){
-      m.steps.forEach(s => { const l = lo(s), h = hi(s); if (!isFinite(l)) return; svg.appendChild(el('line', { x1: X(s.u), x2: X(s.u), y1: Y(l), y2: Y(isFinite(h) ? h : ymax), stroke: 'rgba(111,211,160,.45)', 'stroke-width': 5, 'stroke-linecap': 'round' })); });
+      m.steps.forEach(s => { const l = lo(s), h = hi(s); if (!isFinite(l)) return; svg.appendChild(el('line', { x1: X(s.u), x2: X(s.u), y1: Y(l), y2: Y(isFinite(h) ? h : ymax), stroke: 'rgba(15,30,51,.34)', 'stroke-width': 5, 'stroke-linecap': 'round' })); });
     }
     if (metric === 'me' && a.xi < 1){
       const f = v => (a.sigma + a.xi * (v - a.u)) / (1 - a.xi), uEnd = G[G.length - 1].u;
@@ -472,7 +472,7 @@ GPD ÷ lognormal = ${fn(a.rl.x / w.logn.rl, 1)}×</pre></li>`);
     m.steps.forEach(s => { if (isFinite(get(s))) svg.appendChild(el('circle', { cx: X(s.u), cy: Y(get(s)), r: 3.2, fill: COL.acc })); });
     const cx = X(a.u);
     svg.appendChild(el('line', { x1: cx, x2: cx, y1: T, y2: H - B, stroke: COL.text, opacity: .5 }));
-    if (isFinite(get(a))) svg.appendChild(el('circle', { cx, cy: Y(get(a)), r: 5.5, fill: COL.acc, stroke: '#0a0e16', 'stroke-width': 2 }));
+    if (isFinite(get(a))) svg.appendChild(el('circle', { cx, cy: Y(get(a)), r: 5.5, fill: '#E39400', stroke: '#0F1E33', 'stroke-width': 2 }));
     svg.appendChild(el('text', { x: W - R - 4, y: T + 12, 'text-anchor': 'end', style: `fill:${COL.text};font-weight:600` }, `${lab}: ${metric === 'xi' ? fn(get(a), 2) : fm(get(a))}`));
     refLabels();
     const hit = el('rect', { x: L, y: T, width: W - L - R, height: H - T - B, fill: 'transparent', style: 'cursor:pointer' });
